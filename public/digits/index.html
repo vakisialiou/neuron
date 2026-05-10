@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рисование цифр</title>
+    <link rel="stylesheet" href="/public/digits/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Распознование рукописных цифр</h1>
+        <p>Нарисуйте цифру от 0 до 9 на canvas</p>
+
+        <div class="canvas-container">
+          <div class="canvas-container_2">
+            <canvas id="drawingCanvas" width="128" height="128"></canvas>
+            <canvas id="drawingCanvasDebug" width="128" height="128"></canvas>
+          </div>
+          <div class="prediction-scale">
+              <div class="scale-label">Предсказание:</div>
+              <div class="scale-bars">
+                  <div class="scale-item">
+                      <div class="scale-digit">0</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-0" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-0">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">1</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-1" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-1">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">2</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-2" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-2">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">3</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-3" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-3">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">4</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-4" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-4">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">5</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-5" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-5">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">6</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-6" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-6">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">7</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-7" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-7">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">8</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-8" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-8">0.00</div>
+                  </div>
+                  <div class="scale-item">
+                      <div class="scale-digit">9</div>
+                      <div class="scale-bar">
+                          <div class="scale-fill" id="scale-9" style="width: 0%"></div>
+                      </div>
+                      <div class="scale-value" id="value-9">0.00</div>
+                  </div>
+              </div>
+          </div>
+        </div>
+
+        <div class="grid-info">
+          Canvas: 128x128px | Сетка: 8x8 клеток (16x16px каждая)
+        </div>
+
+        <div class="controls">
+            <button class="clear-btn" onclick="clearCanvas()">Очистить</button>
+            <button class="predict-btn" onclick="predictDigit()">Распознать</button>
+        </div>
+
+        <div class="num-input">
+          <input type="number" min="0" max="9" id="num" placeholder="Введите цифру">
+          <button class="save-btn" onclick="saveDigit()">Сохранить</button>
+        </div>
+
+        <div id="result" class="result" style="display: none;"></div>
+    </div>
+
+    <div class="graph-container">
+      <canvas id="trainGraph-0" width="640" height="200"></canvas>
+      <canvas id="trainGraph-1" width="640" height="200"></canvas>
+      <canvas id="trainGraph-2" width="640" height="200"></canvas>
+      <canvas id="trainGraph-3" width="640" height="200"></canvas>
+    </div>
+
+    <script src="/public/digits/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/public/digits/graph.js"></script>
+</body>
+</html>

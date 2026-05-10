@@ -1,0 +1,270 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f0f0f0;
+  padding: 20px;
+  margin: 0;
+  user-select: none;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  max-width: 600px;
+  width: 100%;
+}
+
+.graph-container {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.graph-container canvas[id^="trainGraph"] {
+  width: 100%;
+  max-width: 100%;
+  height: 360px;
+  max-height: 360px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.canvas-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.canvas-container_2 {
+  display: flex;
+  flex-direction: column;
+  grid-gap: 16px;
+  height: 330px;
+  justify-content: space-between;
+}
+
+#drawingCanvasDebug {
+  pointer-events: none;
+}
+
+canvas {
+  border: 1px solid #333;
+  border-radius: 5px;
+  cursor: crosshair;
+  background: white;
+  display: block;
+  margin: 0 auto;
+  width: 128px;
+  height: 128px;
+}
+
+.prediction-scale {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 15px;
+  min-width: 200px;
+}
+
+.scale-label {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.scale-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scale-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scale-digit {
+  width: 20px;
+  text-align: center;
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+}
+
+.scale-bar {
+  flex: 1;
+  height: 20px;
+  background: #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.scale-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+  background: linear-gradient(90deg, #66666600, #6666662c, #02d3093a, #02d309c4);
+  min-width: 0%;
+}
+
+.scale-value {
+  width: 40px;
+  text-align: right;
+  font-size: 12px;
+  color: #666;
+  font-family: monospace;
+}
+
+.grid-info {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+}
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 20px;
+  white-space: nowrap;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+  min-width: 100px;
+  min-width: auto;
+}
+
+.clear-btn {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.clear-btn:hover {
+  background-color: #ff5252;
+}
+
+.save-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #45a049;
+}
+
+.predict-btn {
+  background-color: #2196f3;
+  color: white;
+}
+
+.predict-btn:hover {
+  background-color: #1976d2;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 600px) {
+  .digit-buttons {
+      gap: 5px;
+  }
+
+  .digit-btn {
+      width: 35px;
+      height: 35px;
+      font-size: 16px;
+  }
+}
+
+.result {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.num-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+  justify-content: center;
+}
+
+.num-input input[type="number"] {
+  width: 120px;
+  padding: 10px 15px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  font-size: 16px;
+  color: #333;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+  outline: none;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 600px) {
+  .container {
+      padding: 15px;
+      margin: 10px;
+  }
+
+  canvas {
+      width: 128px;
+      height: 128px;
+  }
+
+  .controls {
+      flex-direction: column;
+      align-items: center;
+  }
+
+  button {
+      width: 100%;
+      max-width: 200px;
+  }
+}
